@@ -112,7 +112,7 @@ void main(){
   const size = () => {
     w = stage.clientWidth;
     hh = stage.clientHeight;
-    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    dpr = Math.min(devicePixelRatio || 1, w <= 760 ? 1.2 : 1.5); // na mobile menej bodov, plynulejší scroll
     cv.width = Math.round(w * dpr);
     cv.height = Math.round(hh * dpr);
     gl.viewport(0, 0, cv.width, cv.height);

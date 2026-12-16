@@ -198,7 +198,7 @@ html:not(.js) .rez-stage,.rez.flat .rez-stage{position:relative;background:linea
   .hero-text p{margin:1rem 0 1.25rem;font-size:1.0625rem}
   .hero-text .btn{width:100%}
   h1{font-size:min(calc((100vw - 2*var(--gutter))*.162),17svh)}
-  .rez{height:230vh}
+  .rez{height:165vh;height:165svh} /* na mobile kratší rez: 0,65 obrazovky scrollovania */
   .rez h2{margin:0 calc(var(--gutter) + 1.1rem);font-size:clamp(2.5rem,12.4vw,4.5rem)}
   .row{grid-template-columns:minmax(0,1fr);row-gap:1rem}
   .row h3{font-size:clamp(2.6rem,12.4vw,4.5rem)}
@@ -218,6 +218,7 @@ html:not(.js) .rez-stage,.rez.flat .rez-stage{position:relative;background:linea
   h1{font-size:clamp(3rem,18svh,4.5rem)}
   .hero-text p{max-width:25rem;margin:.6rem 0 .8rem;font-size:1rem}
   .hero-text .btn{width:auto;min-height:2.9rem}
+  .rez{height:180vh;height:180svh}
   .rez h2{font-size:clamp(2rem,13svh,3.5rem)}
 }
 @media print{.bar,.rez,.menu,.hero-nav{display:none}}
