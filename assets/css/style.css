@@ -129,6 +129,14 @@ html:not(.js) .rez-stage,.rez.flat .rez-stage{position:relative;background:linea
 .objednavka h2{max-width:12ch}
 .objednavka p{max-width:32rem;margin-top:1.5rem}
 .objednavka .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 2rem;max-width:none;margin-top:2.25rem}
+.objednavka button.btn{border:0;cursor:pointer;gap:.75rem}
+.btn-arrow{flex:none;width:.85em;height:.85em;transition:transform .4s var(--out)}
+[aria-expanded="true"]>.btn-arrow{transform:rotate(180deg)}
+.order-ways{flex:0 0 100%;max-width:28rem;border-top:1px solid var(--cold-seam)}
+.order-ways a,.order-ways button{display:block;width:100%;padding:.85rem 0;border:0;border-bottom:1px solid var(--cold-seam);background:none;color:inherit;font:600 1.125rem/1.35 Archivo,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+@media (hover:hover){.order-ways a:hover,.order-ways button:hover{color:#a83a00;border-color:#a83a00}}
+@media (prefers-reduced-motion:no-preference){.order-ways:not([hidden]){animation:rozbal .45s var(--out)}}
+@keyframes rozbal{from{clip-path:inset(0 0 100% 0);transform:translateY(-.5rem)}to{clip-path:inset(0);transform:none}}
 .objednavka dl{border-top:3px solid var(--soot)}
 .objednavka dl div{display:grid;grid-template-columns:minmax(8.5rem,2fr) 3fr;gap:1rem;align-items:baseline;padding:.95rem 0;border-bottom:1px solid var(--cold-seam)}
 .objednavka dt{font-weight:700;font-stretch:85%;font-size:1.5rem;line-height:1.2}

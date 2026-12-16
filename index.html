@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/img/ikona-180.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"DAJAN Metal s.r.o.","url":"https://dajanmetal.sk/","logo":"https://dajanmetal.sk/assets/img/logo-dajan-metal.webp","telephone":"+421911704002","email":"info@dajanmetal.sk","taxID":"57370516","address":{"@type":"PostalAddress","streetAddress":"Betlanovce 39","postalCode":"053 15","addressLocality":"Betlanovce","addressCountry":"SK"}}
 </script>
@@ -145,10 +145,17 @@
       <div>
         <h2 id="objednavka-h">Čo napísať do&nbsp;objednávky</h2>
         <p>Prepravu si objednáte písomne alebo e&#8209;mailom. Zmluva vzniká, keď objednávku potvrdíme.</p>
-        <p class="actions">
-          <a class="btn btn-dark" href="mailto:info@dajanmetal.sk?subject=Objedn%C3%A1vka%20prepravy&amp;body=Druh%20a%20mno%C5%BEstvo%20n%C3%A1kladu%3A%0D%0AHmotnos%C5%A5%20a%20rozmery%3A%0D%0AMiesto%20a%20term%C3%ADn%20nakl%C3%A1dky%3A%0D%0AMiesto%20a%20term%C3%ADn%20vykl%C3%A1dky%3A%0D%0APo%C5%BEadovan%C3%A9%20vozidlo%20a%20osobitn%C3%A9%20po%C5%BEiadavky%3A%0D%0AKontaktn%C3%A1%20osoba%20a%20telef%C3%B3n%3A%0D%0A">Pripraviť e&#8209;mail s&nbsp;objednávkou</a>
+        <!-- Predmet a osnova e-mailu sú v tomto odkaze; main.js z neho pripraví aj Gmail, Outlook a kopírovanie -->
+        <div class="actions">
+          <a class="btn btn-dark" data-order href="mailto:info@dajanmetal.sk?subject=Objedn%C3%A1vka%20prepravy&amp;body=Druh%20a%20mno%C5%BEstvo%20n%C3%A1kladu%3A%0D%0AHmotnos%C5%A5%20a%20rozmery%3A%0D%0AMiesto%20a%20term%C3%ADn%20nakl%C3%A1dky%3A%0D%0AMiesto%20a%20term%C3%ADn%20vykl%C3%A1dky%3A%0D%0APo%C5%BEadovan%C3%A9%20vozidlo%20a%20osobitn%C3%A9%20po%C5%BEiadavky%3A%0D%0AKontaktn%C3%A1%20osoba%20a%20telef%C3%B3n%3A%0D%0A">Pripraviť e&#8209;mail s&nbsp;objednávkou</a>
+          <ul class="order-ways" id="order-ways" hidden>
+            <li><a data-way="app">Otvoriť v&nbsp;poštovej aplikácii</a></li>
+            <li><a data-way="gmail" target="_blank" rel="noopener">Otvoriť v&nbsp;Gmaile</a></li>
+            <li><a data-way="outlook" target="_blank" rel="noopener">Otvoriť v&nbsp;Outlooku na&nbsp;webe</a></li>
+            <li><button type="button" data-way="copy">Skopírovať text objednávky</button></li>
+          </ul>
           <a class="link" href="Prepravny_poriadok_DAJAN_Metal_navrh.pdf" target="_blank" rel="noopener">Prepravný poriadok (PDF)</a>
-        </p>
+        </div>
       </div>
       <dl>
         <div><dt>Náklad</dt><dd>druh a&nbsp;množstvo</dd></div>
@@ -189,7 +196,7 @@
 </footer>
 <p class="sr" role="status" data-status></p>
 
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 <script src="assets/js/rez.js?v=3" defer></script>
 </body>
 </html>

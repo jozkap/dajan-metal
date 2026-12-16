@@ -66,6 +66,50 @@
 
   // Kopírovanie e-mailu
   const status = document.querySelector('[data-status]');
+  const say = (b, label, text) => {
+    b.textContent = status.textContent = text;
+    clearTimeout(b.t);
+    b.t = setTimeout(() => { b.textContent = label; status.textContent = ''; }, 2600);
+  };
+
+  // Objednávka e-mailom: bez poštovej aplikácie mailto nič neurobí, preto výber možností.
+  const order = document.querySelector('[data-order]');
+  const ways = document.getElementById('order-ways');
+  if (order && ways) {
+    const mail = new URL(order.href);
+    const to = mail.pathname;
+    const part = k => decodeURIComponent((mail.search.match(new RegExp('[?&]' + k + '=([^&]*)')) || [])[1] || '');
+    const subject = part('subject'), body = part('body');
+    const q = o => Object.entries(o).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+    const way = n => ways.querySelector(`[data-way="${n}"]`);
+    way('app').href = order.href;
+    way('gmail').href = 'https://mail.google.com/mail/?' + q({ view: 'cm', fs: 1, to, su: subject, body });
+    way('outlook').href = 'https://outlook.office.com/mail/deeplink/compose?' + q({ to, subject, body });
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = order.className;
+    btn.innerHTML = order.innerHTML + '<svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2.5 5.5 8 11l5.5-5.5"/></svg>';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', ways.id);
+    btn.addEventListener('click', () => {
+      ways.hidden = !ways.hidden;
+      btn.setAttribute('aria-expanded', String(!ways.hidden));
+    });
+    order.replaceWith(btn);
+
+    const copy = way('copy'), label = copy.textContent;
+    copy.addEventListener('click', async () => {
+      const text = `Komu: ${to}\nPredmet: ${subject}\n\n${body.replace(/\r\n/g, '\n')}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        say(copy, label, 'Skopírované, vložte to do e‑mailu');
+      } catch {
+        say(copy, label, `Nepodarilo sa, napíšte na ${to}`);
+      }
+    });
+  }
+
   if (navigator.clipboard) $$('[data-copy]').forEach(b => {
     const label = b.textContent;
     b.hidden = false;
