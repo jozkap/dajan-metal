@@ -122,7 +122,12 @@ void main(){
     kick();
   };
 
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }, { rootMargin: '20%' }).observe(sec);
+  new IntersectionObserver(([e]) => {
+    // po skoku cez menu sa rez nedobieha, začne rovno v správnej polohe
+    if (e.isIntersecting && !seen && !calm) cur = target();
+    seen = e.isIntersecting;
+    if (seen) kick();
+  }, { rootMargin: '20%' }).observe(sec);
   addEventListener('scroll', () => { if (seen) kick(); }, { passive: true });
   new ResizeObserver(size).observe(stage);
   cv.addEventListener('webglcontextlost', flat);

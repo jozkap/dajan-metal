@@ -45,6 +45,25 @@
   const menu = document.getElementById('menu');
   $$('a', menu).forEach(a => a.addEventListener('click', () => menu.hidePopover?.()));
 
+  // Vzdialená sekcia: skok s krátkym prelínaním, aby sa nešlo cez celý rez. Blízka: plynulý posun.
+  const go = (hash, behavior) => {
+    const el = document.querySelector(hash);
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    el.scrollIntoView({ behavior });
+    // klávesnica a čítačka pokračujú od cieľovej sekcie
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+  };
+  $$('a[href^="#"]:not(.skip)').forEach(a => a.addEventListener('click', e => {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const away = Math.abs(document.querySelector(a.hash).getBoundingClientRect().top);
+    e.preventDefault();
+    if (calm) go(a.hash, 'instant');
+    else if (away < innerHeight * 1.5) go(a.hash, 'smooth');
+    else if (!document.startViewTransition) go(a.hash, 'instant');
+    else document.startViewTransition(() => go(a.hash, 'instant')).ready.catch(() => {}); // rýchly ďalší klik preruší prelínanie
+  }));
+
   // Kopírovanie e-mailu
   const status = document.querySelector('[data-status]');
   if (navigator.clipboard) $$('[data-copy]').forEach(b => {

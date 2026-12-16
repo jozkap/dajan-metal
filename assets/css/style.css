@@ -19,7 +19,7 @@
   --cool:1.4s;         /* chladne pomaly */
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%;scrollbar-color:var(--seam) var(--soot);background:var(--soot)}
+html{scroll-padding-top:4.25rem;-webkit-text-size-adjust:100%;scrollbar-color:var(--seam) var(--soot);background:var(--soot)}
 body{margin:0;background:var(--soot);color:var(--silver);font:400 1.125rem/1.6 Archivo,"Segoe UI",sans-serif;font-kerning:normal;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}
 ul{padding:0;list-style:none}
@@ -156,7 +156,9 @@ html:not(.js) .rez-stage,.rez.flat .rez-stage{position:relative;background:linea
 @keyframes svetla{from{filter:brightness(.12) blur(6px)}35%{filter:brightness(.4) blur(1px)}to{filter:none}}
 @keyframes chladnutie{from{color:var(--soot)}14%{color:#ffe9c9;text-shadow:0 2px 34px rgb(255 106 31/.75)}42%{color:var(--ember);text-shadow:0 2px 22px rgb(255 106 31/.4)}to{color:var(--silver);text-shadow:0 2px 22px rgb(255 106 31/0)}}
 @keyframes odchod{to{transform:translate3d(-5%,9%,0)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+[tabindex="-1"]:focus{outline:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
 
 /* Tablet */
 @media (max-width:1060px){
@@ -171,6 +173,7 @@ html:not(.js) .rez-stage,.rez.flat .rez-stage{position:relative;background:linea
 }
 /* Mobil */
 @media (max-width:760px){
+  html{scroll-padding-top:4rem}
   body{font-size:1.0625rem}
   .bar{gap:.75rem;height:4rem}
   .bar-logo img{height:2.6rem}
